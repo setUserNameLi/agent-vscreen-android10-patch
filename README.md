@@ -101,6 +101,13 @@ apksigner sign --ks debug.keystore --out final.apk aligned.apk
 
 **修复**：主屏模式下跳过 `idleRelease` 调度（显式 `done` / `release` 仍正常关闭）。agent 可以持续读写主屏，不再被自动拆屏打断。
 
+
+## 七、v25 补充：免 launch 直接读主屏
+
+**问题**：裸 `act` / `look` 仍报 `NO_SCREEN`（命令管线强制要求屏幕实例存在）。主屏模式下用户不想先 launch 任何应用。
+
+**修复**：`acquireOwned` 入口在主屏模式下强制 `create=true`——任何命令到达时自动创建一个**隐形空虚拟屏**作管线载体（无应用运行其上、不触碰主屏、不弹预览交互），实际帧（screencap）、元素（display 0）、输入（display 0）全部来自真主屏。配合 v24 的不自动释放，一次创建长期有效。
+
 ## 五、运行前提
 
 - Android 10 设备（低于 10 未验证）
