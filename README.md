@@ -94,6 +94,13 @@ zipalign -f -p 4 base.apk aligned.apk
 apksigner sign --ks debug.keystore --out final.apk aligned.apk
 ```
 
+
+## 六、v24 补充：主屏模式下的空闲自动释放
+
+**问题**：主屏模式下 `launch` 把应用开到主屏，虚拟屏上永远是空的，App 的"agent 结束后 ~20 秒自动关闭后台屏"机制（On demand 空闲释放）会把屏拆掉——后续所有命令报 `NO_SCREEN`，元素树和截图全部拿不到（这正是"跑一会儿就失效"的原因）。
+
+**修复**：主屏模式下跳过 `idleRelease` 调度（显式 `done` / `release` 仍正常关闭）。agent 可以持续读写主屏，不再被自动拆屏打断。
+
 ## 五、运行前提
 
 - Android 10 设备（低于 10 未验证）
