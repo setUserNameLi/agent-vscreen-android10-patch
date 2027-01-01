@@ -108,6 +108,13 @@ apksigner sign --ks debug.keystore --out final.apk aligned.apk
 
 **修复**：`acquireOwned` 入口在主屏模式下强制 `create=true`——任何命令到达时自动创建一个**隐形空虚拟屏**作管线载体（无应用运行其上、不触碰主屏、不弹预览交互），实际帧（screencap）、元素（display 0）、输入（display 0）全部来自真主屏。配合 v24 的不自动释放，一次创建长期有效。
 
+
+## 八、v26 补充：主屏模式隐藏悬浮窗
+
+**问题**：主屏模式下 agent 一连接就会自动建载体屏，悬浮窗预览（显示空副屏画面）跟着弹出——用户不想看到它。
+
+**修复**：`Overlay.show()` 入口在主屏模式下直接返回（不 addView）。agent 连接、建屏、读主屏全程无悬浮窗；副屏模式（开关关闭）行为不变。
+
 ## 五、运行前提
 
 - Android 10 设备（低于 10 未验证）
